@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="title" content="SpiderBuf - Python 爬虫练习平台">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Spiderbuf" />
+    <meta name="copyright" content="Spiderbuf" />
+    <meta name="description" content="本页面是一个爬虫实战练习案例，是专门供想要学习爬虫技术的人、爬虫工程师、数据分析师、自动化测试工程师、AI工程师等网络爬虫相关人员实战练习的页面，示例数据采用的是 Tensorflow mnist 机器学习数据集。如果你是爬虫新手，可以通过查看对应的免费爬虫教程、爬虫视频、爬虫源码等进行对照学习。">
+    <meta name="keywords" content="Python爬虫,爬虫练习,爬虫教程,爬虫实战,JS逆向,SpiderBuf,网络爬虫,数据采集,爬虫工具,数据抓取,API接口,视频下载,图片下载,电商数据,金融数据,数据安全,IP隐藏,web scraping,web scraper,web crawler, data scraping,scraping tool,scraper tool,web extractor,email extractor,data extraction">
+    <link rel="stylesheet" href="/static/css/default.min.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4169504979687359" crossorigin="anonymous"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7B42BKG1QE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-7B42BKG1QE');
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://spiderbuf.cn"},{"@type":"ListItem","position":2,"name":"爬虫练习","item":"https://spiderbuf.cn/web-scraping-practices"},{"@type":"ListItem","position":3,"name":"爬虫实战练习","item":"https://spiderbuf.cn/web-scraping-practice/scraper-practice-c01"}]}</script>
+    <script src="/static/js/site.min.js"></script>
+    <title>爬虫实战练习-C01 - Python 爬虫练习网站</title>
+</head>
+
+<body>
+    <header>
+        <a href="https://spiderbuf.cn" class="logo" title="Python 爬虫练习网站">Spiderbuf</a>
+        <div onclick="document.querySelector('nav').classList.toggle('active');"><svg class="hamburger" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 448 512">
+                <path
+                    d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
+            </svg></div>
+        <nav>
+            <a href="/web-scraping-practices" title="立即开始 Python 爬虫实战练习" target="_blank">爬虫练习</a>
+            <a href="/python-exercise" title="Python在线练习题" target="_blank">Python习题</a>
+            <a href="/articles" title="技术文章" target="_blank">技术文章</a>
+            <a href="/tools" title="在线工具" target="_blank">在线工具</a>
+            <a href="/sponsor" title="请作者喝咖啡" target="_blank">请作者喝咖啡</a>
+            <a href="/rss" title="RSS订阅" target="_blank">RSS</a>
+        </nav>
+    </header>
+<style>
+    .items {
+        padding: 0px;
+    }
+    .items li {
+        margin-left: 20px;
+        line-height: 30px;
+    }
+    .items li a{
+        color: #9fef00;
+    }
+</style>
+<main style="display: flex;justify-content: space-around; margin: 8rem 0 0;padding: 0px;">
+    <div style="flex: 0 0 15%;">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4169504979687359"
+     data-ad-slot="9021161584"
+     data-ad-format="auto"
+     data-full-width-responsive="false"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+    <div style="flex: 0 0 68%;">
+        <div style="margin-top: 30px;border-bottom: 1px solid #363636;">
+            <h3>这是一个网络爬虫练习网页，请尝试分析本页面并编写爬虫代码爬取及解析本页面内容。</h3>
+            <h3>爬虫目标：爬取本页面中的TensorFlow mnist（手写数字图片识别）数据集。</h3>                
+            <h3>如果你无法独立完成该页面数据的抓取，可以点击此处查看通关提示：<a class="hight" href="/crawler-tutorial/crawler-tips-c01" target="_blank" title="爬虫案例提示">爬虫案例提示</a></h3>
+            <h3>点击此处验证爬虫数据的准确性：<a class="hight" href="/scraper-validation/scraper-practice-c01" target="_blank">立即验证</a></h3>
+        </div>
+        <div style="margin-top: 30px">
+            <h3>TensorFlow Datasets</h3>
+            <h3>TensorFlow Datasets 是可用于 TensorFlow 或其他 Python 机器学习框架（例如 Jax）的一系列数据集。 </h3>
+            <h3>所有数据集都作为 tf.data.Datasets 提供，助您实现易用且高性能的输入流水线。 部分数据集分类列表如下：</h3>
+        </div>
+        <div>
+            <h3>Image classification</h3>
+            <ul class="items">
+                <li>abstract_reasoning</li>
+                <li>bigearthnet</li>
+                <li>caltech101</li>
+                <li>caltech_birds2010</li>
+                <li>caltech_birds2011</li>
+                <li>cars196</li>
+                <li>cassava</li>
+                <li>cats_vs_dogs</li>
+                <li>celeb_a</li>
+                <li>chexpert</li>
+                <li>cifar10</li>
+                <li>cifar100</li>
+                <li>cifar100_n</li>
+                <li>cifar10_1</li>
+                <li>cifar10_corrupted</li>
+                <li>cifar10_h</li>
+                <li>cifar10_</li>
+                <li>citrus_leaves</li>
+                <li>cmaterdb</li>
+                <li>colorectal_histology</li>
+                <li>colorectal_histology_large</li>
+                <li>controlled_noisy_web_labels</li>
+                <li>curated_breast_imaging_ddsm</li>
+                <li>cycle_ga</li>
+                <li>deep_weeds</li>
+                <li>diabetic_retinopathy_detection</li>
+                <li>dmlab</li>
+                <li>domainnet</li>
+                <li>dtd</li>
+                <li>emnist</li>
+                <li>eurosat</li>
+                <li>fashion_mnist</li>
+                <li>flic</li>
+                <li>food101</li>
+                <li>geirhos_conflict_stimuli</li>
+                <li>horses_or_humans</li>
+                <li>i_naturalist2017</li>
+                <li>i_naturalist2018</li>
+                <li>i_naturalist2021</li>
+                <li>imagenet2012</li>
+                <li>imagenet2012_subset</li>
+                <li>imagenet_resized</li>
+                <li>imagenet_sketch</li>
+                <li>imagenette</li>
+                <li>imagewang</li>
+                <li>kitti</li>
+                <li>kmnist</li>
+                <li>lvis</li>
+                <li>malaria</li>
+                <li><a href="/web-scraping-practice/scraper-practice-c01/mnist" target="_blank" title="scraping mnist">mnist</a></li>
+                <li>mnist_corrupted</li>
+                <li>omniglot</li>
+                <li>open_images_v4</li>
+                <li>oxford_flowers102</li>
+                <li>oxford_iiit_pet</li>
+                <li>places365_small</li>
+                <li>plant_village</li>
+                <li>pneumonia_mnist nights_stay</li>
+                <li>resisc45</li>
+                <li>siscore</li>
+                <li>smallnorb</li>
+                <li>stanford_dogs</li>
+                <li>stanford_online_products</li>
+                <li>stl10</li>
+                <li>sun397</li>
+                <li>svhn_cropped</li>
+                <li>uc_merced</li>
+                <li>visual_domain_decathlon</li>
+                <li>wake_vision nights_stay</li>
+            </ul>
+        </div>
+    </div>
+    <div style="flex: 0 0 15%;">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4169504979687359"
+     data-ad-slot="9021161584"
+     data-ad-format="auto"
+     data-full-width-responsive="false"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+</main>
+<div style="text-align: center;">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-4169504979687359"
+     data-ad-slot="6722548729"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+    <footer>
+        <a href="/about" target="_blank" title="关于Spiderbuf">关于我们</a>
+        <a href="/privacy" target="_blank" title="Spiderbuf网站隐私政策">隐私政策</a>
+        <a href="/" target="_blank" title="Spiderbuf">All rights reserved.</a>
+        <a href="https://beian.miit.gov.cn/" target="_blank" title="Spiderbuf ICP备案号">粤ICP备2021093459号-1.</a>
+        友情链接：<a href="https://gethtmx.com" target="_blank" title="htmx中文网">htmx中文网</a>
+    </footer>
+</body>
+
+</html>
